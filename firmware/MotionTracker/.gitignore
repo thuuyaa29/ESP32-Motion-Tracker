@@ -1,0 +1,12 @@
+# Private credentials
+secrets.h
+.env
+
+# Temporary and build files
+*.tmp
+*.bin
+*.elf
+build/
+
+# Editor settings
+.vscode/

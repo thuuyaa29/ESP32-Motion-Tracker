@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ESP32 Motion Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <main class="dashboard">
+
+        <header class="page-header">
+            <div>
+                <div class="eyebrow">
+                    <span class="brand-icon">◈</span>
+                    ESP32 / MPU6050
+                </div>
+
+                <h1>Motion Tracker<span class="title-dot">.</span></h1>
+
+                <p class="subtitle">
+                    Real-time 3D orientation monitoring
+                </p>
+            </div>
+
+            <div id="status" class="status" data-state="simulation" role="status">
+                Simulation mode — ESP32 disconnected
+            </div>
+        </header>
+
+        <section class="workspace">
+
+            <!-- 3D viewer -->
+            <article class="panel viewer-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">01 / ORIENTATION</span>
+                        <h2>3D Motion View</h2>
+                    </div>
+
+                    <button id="pauseBtn"
+                            class="button button-secondary"
+                            type="button"
+                            aria-pressed="false">
+
+                        <span class="button-icon">Ⅱ</span>
+                        <span class="button-label">Pause</span>
+
+                    </button>
+                </div>
+
+                <div id="viewer"></div>
+
+                <div class="viewer-footer">
+
+                    <div class="axis-legend">
+                        <span><i class="axis-x"></i>X</span>
+                        <span><i class="axis-y"></i>Y</span>
+                        <span><i class="axis-z"></i>Z</span>
+                    </div>
+
+                    <span>Two-axis tilt tracking</span>
+
+                </div>
+            </article>
+
+            <aside class="side-panels">
+
+                <!-- Sensor readings -->
+                <section class="panel readings">
+
+                    <span class="eyebrow">02 / TELEMETRY</span>
+
+                    <h2>Sensor Readings</h2>
+
+                    <div id="dataSource" class="muted small">
+                        Simulated readings
+                    </div>
+
+                    <div class="metric roll-metric">
+
+                        <div class="metric-label">
+                            <span class="metric-dot"></span>
+                            Roll
+                            <span class="metric-detail">Sideways tilt</span>
+                        </div>
+
+                        <div class="metric-value">
+                            <span id="roll">0.00</span>
+                            <span class="degree">°</span>
+                        </div>
+
+                    </div>
+
+                    <div class="metric pitch-metric">
+
+                        <div class="metric-label">
+                            <span class="metric-dot"></span>
+                            Pitch
+                            <span class="metric-detail">Forward / backward</span>
+                        </div>
+
+                        <div class="metric-value">
+                            <span id="pitch">0.00</span>
+                            <span class="degree">°</span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Connection controls -->
+                <section class="panel connection">
+
+                    <span class="eyebrow">03 / CONNECTION</span>
+
+                    <h2>Connect your ESP32</h2>
+
+                    <form id="connectionForm">
+
+                        <label for="espIP">ESP32 IP address</label>
+
+                        <input id="espIP"
+                               type="text"
+                               placeholder="192.168.1.105"
+                               autocomplete="off"
+                               spellcheck="false">
+
+                        <button id="connectBtn"
+                                class="button button-primary"
+                                type="submit">
+
+                            <span class="button-icon">↗</span>
+                            <span class="button-label">Connect</span>
+
+                        </button>
+
+                    </form>
+
+                    <p class="muted small">
+                        Enter the IP address shown in Arduino Serial Monitor.
+                        Both devices must be connected to the same accessible local network.
+                    </p>
+
+                </section>
+
+            </aside>
+
+        </section>
+
+        <!-- Real-time graph -->
+        <section class="panel chart-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <span class="eyebrow">04 / SIGNAL HISTORY</span>
+                    <h2>Real-Time Orientation Graph</h2>
+                </div>
+
+                <span class="window-label">~10 s window</span>
+
+            </div>
+
+            <div class="chart-container">
+                <canvas id="motionChart"></canvas>
+            </div>
+
+        </section>
+
+        <footer>
+            ESP32 Motion Tracker · IMU Orientation Dashboard
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script type="module" src="script.js"></script>
+
+</body>
+</html>
